@@ -56,19 +56,14 @@ public final class SortTabBy implements ClientModInitializer {
             }
         });
 
-        KeyMapping settings = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+        KeyMapping toggle = KeyBindingHelper.registerKeyBinding(new KeyMapping(
             "key.sorttabby.settings", GLFW.GLFW_KEY_F8, KeyMapping.Category.MULTIPLAYER
         ));
-        KeyMapping toggle = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+        KeyMapping alternateToggle = KeyBindingHelper.registerKeyBinding(new KeyMapping(
             "key.sorttabby.toggle", GLFW.GLFW_KEY_F9, KeyMapping.Category.MULTIPLAYER
         ));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            while (settings.consumeClick()) {
-                if (client.screen == null) {
-                    client.setScreen(new SortSettingsScreen(null));
-                }
-            }
-            while (toggle.consumeClick()) {
+            while (toggle.consumeClick() || alternateToggle.consumeClick()) {
                 if (client.screen == null) {
                     try {
                         save(previousOrder);

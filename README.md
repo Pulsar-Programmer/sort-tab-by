@@ -2,9 +2,9 @@
 
 Sort Tab By is a client-side Fabric mod for Minecraft Java Edition 1.21.11. It sorts the multiplayer player list by username (A–Z) by default, ignoring capitalization.
 
-Open **Sort Tab By** from the pause menu or press **F8** during play. Choose Name (A–Z), Name (Z–A), Lowest Ping, or Original Order, then click **Done**. The setting is saved for future sessions. F8 can be changed in Minecraft's Controls menu.
+Press **F8** during play to switch immediately between your two most recently used tab modes. **F9** also toggles the sort mode. The default pair is **Name (A–Z)** and **Original Order**. Both modes are remembered between sessions. You can rebind either shortcut under **Options → Controls → Key Binds → Multiplayer**.
 
-Press **F9** during play to switch between your two most recently used tab modes. The default pair is **Name (A–Z)** and **Original Order**. Both modes are remembered between sessions. To change the shortcut, go to **Options → Controls → Key Binds → Multiplayer → Toggle Tab Sort Mode**.
+To pick a sort mode, open **Sort Tab By** from the pause menu. Choose Name (A–Z), Name (Z–A), Lowest Ping, or Original Order, then click **Done**.
 
 ## Install
 
