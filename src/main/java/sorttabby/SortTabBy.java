@@ -22,14 +22,23 @@ public final class SortTabBy implements ClientModInitializer {
     private static final Logger LOGGER = LoggerFactory.getLogger("Sort Tab By");
     private static final Path CONFIG = FabricLoader.getInstance().getConfigDir().resolve("sorttabby.txt");
     private static SortOrder order = SortOrder.A_Z;
+    private static SortOrder previousOrder = SortOrder.ORIGINAL;
 
     @Override
     public void onInitializeClient() {
         if (Files.exists(CONFIG)) {
             try {
-                order = SortOrder.valueOf(Files.readString(CONFIG).strip());
+                String[] savedOrders = Files.readString(CONFIG).strip().split("\\R", 2);
+                order = SortOrder.valueOf(savedOrders[0].strip());
+                previousOrder = order == SortOrder.ORIGINAL ? SortOrder.A_Z : SortOrder.ORIGINAL;
+                if (savedOrders.length == 2) {
+                    SortOrder savedPrevious = SortOrder.valueOf(savedOrders[1].strip());
+                    if (savedPrevious != order) {
+                        previousOrder = savedPrevious;
+                    }
+                }
             } catch (IOException | IllegalArgumentException exception) {
-                LOGGER.warn("Could not read tab sort order, using A–Z", exception);
+                LOGGER.warn("Could not read saved tab sort settings, using available defaults", exception);
             }
         }
 
@@ -50,10 +59,22 @@ public final class SortTabBy implements ClientModInitializer {
         KeyMapping settings = KeyBindingHelper.registerKeyBinding(new KeyMapping(
             "key.sorttabby.settings", GLFW.GLFW_KEY_F8, KeyMapping.Category.MULTIPLAYER
         ));
+        KeyMapping toggle = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+            "key.sorttabby.toggle", GLFW.GLFW_KEY_F9, KeyMapping.Category.MULTIPLAYER
+        ));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (settings.consumeClick()) {
                 if (client.screen == null) {
                     client.setScreen(new SortSettingsScreen(null));
+                }
+            }
+            while (toggle.consumeClick()) {
+                if (client.screen == null) {
+                    try {
+                        save(previousOrder);
+                    } catch (IOException exception) {
+                        LOGGER.warn("Could not save toggled tab sort order", exception);
+                    }
                 }
             }
         });
@@ -64,12 +85,14 @@ public final class SortTabBy implements ClientModInitializer {
     }
 
     static void save(SortOrder newOrder) throws IOException {
+        SortOrder newPrevious = newOrder == order ? previousOrder : order;
         Path directory = Files.createDirectories(CONFIG.getParent());
         Path temporary = Files.createTempFile(directory, "sorttabby-", ".tmp");
         try {
-            Files.writeString(temporary, newOrder.name() + "\n");
+            Files.writeString(temporary, newOrder.name() + "\n" + newPrevious.name() + "\n");
             Files.move(temporary, CONFIG, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
             order = newOrder;
+            previousOrder = newPrevious;
         } finally {
             Files.deleteIfExists(temporary);
         }
