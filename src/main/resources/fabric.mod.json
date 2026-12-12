@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "sorttabby",
+  "version": "${version}",
+  "name": "Sort Tab By",
+  "description": "Choose how the multiplayer player list is sorted.",
+  "environment": "client",
+  "entrypoints": {"client": ["sorttabby.SortTabBy"]},
+  "mixins": ["sorttabby.mixins.json"],
+  "depends": {
+    "java": ">=21",
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "*"
+  }
+}

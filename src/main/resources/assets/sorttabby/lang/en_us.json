@@ -1,0 +1,11 @@
+{
+  "key.sorttabby.settings": "Sort Tab By",
+  "sorttabby.title": "Sort Tab By",
+  "sorttabby.order": "Order",
+  "sorttabby.order.az": "Name (A–Z)",
+  "sorttabby.order.za": "Name (Z–A)",
+  "sorttabby.order.ping": "Lowest Ping",
+  "sorttabby.order.original": "Original Order",
+  "sorttabby.hint": "Applies to your multiplayer player list.",
+  "sorttabby.save_failed": "Couldn't save the sort order. Click Done to retry."
+}
