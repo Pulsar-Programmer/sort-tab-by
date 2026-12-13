@@ -2,12 +2,24 @@ plugins {
     id 'net.fabricmc.fabric-loom-remap' version '1.19.7'
 }
 
-version = '1.0.2+1.21.11'
+version = '1.0.3+1.21.11'
 group = 'sorttabby'
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven { url = 'https://api.modrinth.com/maven' }
+        }
+        filter {
+            includeModule 'maven.modrinth', 'walksylib'
+        }
+    }
+}
 
 dependencies {
     minecraft 'com.mojang:minecraft:1.21.11'
     mappings loom.officialMojangMappings()
+    modImplementation 'maven.modrinth:walksylib:2.0.10+1.21.11'
     modImplementation 'net.fabricmc:fabric-loader:0.20.1'
     modImplementation 'net.fabricmc.fabric-api:fabric-api:0.141.6+1.21.11'
 }

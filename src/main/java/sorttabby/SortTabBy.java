@@ -1,46 +1,34 @@
 package sorttabby;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
-
+import main.walksy.lib.core.gui.WalksyLibPanelScreen;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
-import net.fabricmc.loader.api.FabricLoader;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.PauseScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import org.lwjgl.glfw.GLFW;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 public final class SortTabBy implements ClientModInitializer {
-    private static final Logger LOGGER = LoggerFactory.getLogger("Sort Tab By");
-    private static final Path CONFIG = FabricLoader.getInstance().getConfigDir().resolve("sorttabby.txt");
-    private static SortOrder order = SortOrder.A_Z;
-    private static SortOrder previousOrder = SortOrder.ORIGINAL;
-
     @Override
     public void onInitializeClient() {
-        if (Files.exists(CONFIG)) {
-            try {
-                String[] savedOrders = Files.readString(CONFIG).strip().split("\\R", 2);
-                order = SortOrder.valueOf(savedOrders[0].strip());
-                previousOrder = order == SortOrder.ORIGINAL ? SortOrder.A_Z : SortOrder.ORIGINAL;
-                if (savedOrders.length == 2) {
-                    SortOrder savedPrevious = SortOrder.valueOf(savedOrders[1].strip());
-                    if (savedPrevious != order) {
-                        previousOrder = savedPrevious;
-                    }
+        HudElementRegistry.attachElementBefore(VanillaHudElements.PLAYER_LIST,
+            Identifier.fromNamespaceAndPath("sorttabby", "indicator"), (graphics, deltaTracker) -> {
+                Minecraft client = Minecraft.getInstance();
+                if (SortSettings.showIndicator() && client.player != null
+                    && !client.gui.getDebugOverlay().showDebugScreen()) {
+                    graphics.drawString(client.font,
+                        Component.translatable("sorttabby.indicator", order().label()),
+                        6, 6, 0xFFFFFFFF, true);
                 }
-            } catch (IOException | IllegalArgumentException exception) {
-                LOGGER.warn("Could not read saved tab sort settings, using available defaults", exception);
-            }
-        }
+            });
 
         ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
             if (screen instanceof PauseScreen pause && pause.showsPauseMenu()) {
@@ -49,8 +37,9 @@ public final class SortTabBy implements ClientModInitializer {
                     .mapToInt(button -> button.getY() + button.getHeight())
                     .max().orElse(0) + 4;
                 if (belowMenu + 20 <= height) {
-                    buttons.add(Button.builder(SortSettingsScreen.TITLE,
-                            button -> client.setScreen(new SortSettingsScreen(screen)))
+                    buttons.add(Button.builder(Component.translatable("sorttabby.title"),
+                            button -> client.setScreen(new WalksyLibPanelScreen(screen, "Sort Tab By")
+                                .preselect("sorttabby")))
                         .bounds((width - 204) / 2, belowMenu, 204, 20).build());
                 }
             }
@@ -65,31 +54,13 @@ public final class SortTabBy implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (toggle.consumeClick() || alternateToggle.consumeClick()) {
                 if (client.screen == null) {
-                    try {
-                        save(previousOrder);
-                    } catch (IOException exception) {
-                        LOGGER.warn("Could not save toggled tab sort order", exception);
-                    }
+                    SortSettings.toggleOrder();
                 }
             }
         });
     }
 
     public static SortOrder order() {
-        return order;
-    }
-
-    static void save(SortOrder newOrder) throws IOException {
-        SortOrder newPrevious = newOrder == order ? previousOrder : order;
-        Path directory = Files.createDirectories(CONFIG.getParent());
-        Path temporary = Files.createTempFile(directory, "sorttabby-", ".tmp");
-        try {
-            Files.writeString(temporary, newOrder.name() + "\n" + newPrevious.name() + "\n");
-            Files.move(temporary, CONFIG, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
-            order = newOrder;
-            previousOrder = newPrevious;
-        } finally {
-            Files.deleteIfExists(temporary);
-        }
+        return SortSettings.order();
     }
 }

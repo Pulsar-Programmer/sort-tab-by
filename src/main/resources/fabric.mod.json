@@ -5,12 +5,16 @@
   "name": "Sort Tab By",
   "description": "Choose how the multiplayer player list is sorted.",
   "environment": "client",
-  "entrypoints": {"client": ["sorttabby.SortTabBy"]},
+  "entrypoints": {
+    "client": ["sorttabby.SortTabBy"],
+    "walksylib": ["sorttabby.SortSettings"]
+  },
   "mixins": ["sorttabby.mixins.json"],
   "depends": {
     "java": ">=21",
     "minecraft": "1.21.11",
     "fabricloader": ">=0.20.1",
-    "fabric-api": "*"
+    "fabric-api": "*",
+    "walksylib": ">=2.0.10"
   }
 }

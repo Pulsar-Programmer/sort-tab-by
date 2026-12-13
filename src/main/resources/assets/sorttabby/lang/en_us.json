@@ -2,11 +2,9 @@
   "key.sorttabby.settings": "Toggle Tab Sort Mode",
   "key.sorttabby.toggle": "Toggle Tab Sort Mode (Alternate)",
   "sorttabby.title": "Sort Tab By",
-  "sorttabby.order": "Order",
-  "sorttabby.order.az": "Name (A–Z)",
-  "sorttabby.order.za": "Name (Z–A)",
-  "sorttabby.order.ping": "Lowest Ping",
-  "sorttabby.order.original": "Original Order",
-  "sorttabby.hint": "Applies to your multiplayer player list.",
-  "sorttabby.save_failed": "Couldn't save the sort order. Click Done to retry."
+  "sorttabby.indicator": "Tab Sort: %s",
+  "sorttabby.order.az": "A–Z",
+  "sorttabby.order.za": "Z–A",
+  "sorttabby.order.ping": "Ping",
+  "sorttabby.order.original": "Normal"
 }
