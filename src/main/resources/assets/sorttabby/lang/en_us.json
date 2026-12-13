@@ -1,7 +1,6 @@
 {
   "key.sorttabby.settings": "Toggle Tab Sort Mode",
   "key.sorttabby.toggle": "Toggle Tab Sort Mode (Alternate)",
-  "sorttabby.title": "Sort Tab By",
   "sorttabby.indicator": "Tab Sort: %s",
   "sorttabby.order.az": "A–Z",
   "sorttabby.order.za": "Z–A",
