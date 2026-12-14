@@ -5,5 +5,7 @@
   "sorttabby.order.az": "A–Z",
   "sorttabby.order.za": "Z–A",
   "sorttabby.order.ping": "Ping",
-  "sorttabby.order.original": "Normal"
+  "sorttabby.order.original": "Normal",
+  "sorttabby.order.combined": "Combined",
+  "sorttabby.order.closest": "Closest"
 }

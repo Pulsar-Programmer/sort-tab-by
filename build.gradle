@@ -2,7 +2,7 @@ plugins {
     id 'net.fabricmc.fabric-loom-remap' version '1.19.7'
 }
 
-version = '1.0.3+1.21.11'
+version = '1.0.4+1.21.11'
 group = 'sorttabby'
 
 repositories {
